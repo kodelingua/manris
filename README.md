@@ -34,4 +34,4 @@ cd sistem-manajemen-risiko-iso
 python -m streamlit run app.py
 ```
 
-Aplikasi dapat diakses melalui peramban pada alamat `http://localhost:8501`. Basis data SQLite (`data/erm_iso31000.db`) terbentuk secara otomatis beserta data rujukan korporasi (**PT Nusantara Sinergi Industri Tbk**).
+Aplikasi dapat diakses melalui peramban pada alamat `http://localhost:8501`. Basis data SQLite (`data/erm_iso31000.db`) terbentuk secara otomatis beserta data simulasi dummy (**PT Contoh Korporasi (Simulasi)**).

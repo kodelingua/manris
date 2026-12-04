@@ -1392,7 +1392,7 @@ def page_reports_audit() -> None:
 
         st.divider()
         with st.expander("⚙️ Pengaturan Basis Data (Reset ke Data Contoh Korporasi)"):
-            st.warning("Tindakan ini akan mengembalikan seluruh data ke dataset contoh awal PT Nusantara Sinergi Industri Tbk.")
+            st.warning("Tindakan ini akan mengembalikan seluruh data ke dataset contoh awal PT Contoh Korporasi (Simulasi).")
             if st.button("🔄 Reset Basis Data ke Seed Awal"):
                 db.reset_to_seed(actor_role, actor_name)
                 st.success("Basis data berhasil direset ke kondisi contoh awal.")
