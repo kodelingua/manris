@@ -205,22 +205,39 @@ def page_dashboard() -> None:
             title=f"Gambar 1.1 Peta Profil Risiko 5×5 — {matrix_mode_label}, 2026",
         )
         st.plotly_chart(fig_mat, use_container_width=True)
+        if not risks_df.empty:
+            idx_chips = " &nbsp;•&nbsp; ".join(
+                f"<b>#{i + 1}</b> {r['risk_code'].replace('RSK-', '')}"
+                for i, (_, r) in enumerate(risks_df.reset_index(drop=True).iterrows())
+            )
+            st.markdown(
+                f"<div style='font-size:0.78rem;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;"
+                f"border-radius:6px;padding:0.5rem 0.7rem;line-height:1.55;'>"
+                f"<b>Indeks Nomor Peta:</b> {idx_chips}</div>",
+                unsafe_allow_html=True,
+            )
         st.caption(
-            "Keterangan: Titik berwarna merah mengindikasikan risiko yang melampaui batas selera risiko (Risk Appetite) "
-            "kategori terkait, sedangkan titik berwarna biru berada dalam batas selera risiko."
+            "Keterangan: Lingkaran merah mengindikasikan risiko melampaui batas selera risiko (Risk Appetite); "
+            "lingkaran biru berada dalam batas selera risiko. Arahkan kursor pada nomor untuk detail lengkap. "
+            f"Sumber: Sistem Manajemen Risiko Terintegrasi ({org['org_name']}), 2026."
         )
 
     with col_right:
         st.plotly_chart(build_risk_shift_chart(risks_df, appetite_df), use_container_width=True)
+        st.caption(f"Sumber: Sistem Manajemen Risiko Terintegrasi ({org['org_name']}), 2026.")
         st.plotly_chart(build_category_exposure_chart(risks_df), use_container_width=True)
+        st.caption(f"Sumber: Sistem Manajemen Risiko Terintegrasi ({org['org_name']}), 2026.")
 
     st.divider()
     c_top, c_ims = st.columns([1.25, 1.0], gap="medium")
     with c_top:
         st.subheader("Tabel 1.1 Daftar Risiko Prioritas Menurut Skor Residual, 2026")
         if not risks_df.empty:
-            top_df = risks_df.head(6)[
+            top_raw = risks_df.reset_index(drop=True).head(6).copy()
+            top_raw.insert(0, "No", range(1, len(top_raw) + 1))
+            top_df = top_raw[
                 [
+                    "No",
                     "risk_code",
                     "title",
                     "category",
@@ -232,6 +249,7 @@ def page_dashboard() -> None:
                 ]
             ].rename(
                 columns={
+                    "No": "#",
                     "risk_code": "Kode",
                     "title": "Peristiwa Risiko",
                     "category": "Kategori",
@@ -243,11 +261,12 @@ def page_dashboard() -> None:
                 }
             )
             st.dataframe(top_df, use_container_width=True, hide_index=True)
-            st.caption(f"Sumber: Sistem Manajemen Risiko Terintegrasi ({org['org_name']}), 2026")
+            st.caption(f"Sumber: Sistem Manajemen Risiko Terintegrasi ({org['org_name']}), 2026.")
 
     with c_ims:
         st.subheader("Sebaran Risiko Lintas Standar ISO (IMS)")
         st.plotly_chart(build_ims_coverage_chart(ims_df), use_container_width=True)
+        st.caption(f"Sumber: Sistem Manajemen Risiko Terintegrasi ({org['org_name']}), 2026.")
 
 
 # ==============================================================================
