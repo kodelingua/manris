@@ -1,0 +1,27 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Basis data SQLite lokal (dibuat dan diisi otomatis saat aplikasi pertama berjalan)
+data/*.db
+data/*.db-journal
+data/*.db-wal
+
+# Kredensial dan variabel lingkungan (jangan pernah diunggah ke GitHub)
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Editor & sistem operasi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
