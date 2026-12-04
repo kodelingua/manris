@@ -99,6 +99,11 @@ with st.sidebar:
         ],
         key="actor_role_select",
     )
+    if "actor_name_input" in st.session_state and (
+        "Hendra" in str(st.session_state["actor_name_input"])
+        or "Wijaya" in str(st.session_state["actor_name_input"])
+    ):
+        st.session_state["actor_name_input"] = org["cro_name"]
     actor_name = st.text_input("Nama Pengguna (Jejak Audit)", value=org["cro_name"], key="actor_name_input")
 
     st.divider()
