@@ -51,6 +51,53 @@ class ERMDatabase:
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._init_schema()
         self._seed_if_empty()
+        self._sanitize_legacy_seed_names()
+
+    def _sanitize_legacy_seed_names(self) -> None:
+        """Otomatis mengganti nama simulasi lama pada database yang sudah terbentuk sebelumnya."""
+        pic_replacements = {
+            "Budi Santoso (IT Security Lead)": "Pengguna Dummy A (IT Security Lead)",
+            "Dina Kusuma (Infra & DRP Manager)": "Pengguna Dummy B (Infra & DRP Manager)",
+            "Rizal Ramadhan (Strategic Sourcing)": "Pengguna Dummy C (Strategic Sourcing)",
+            "Siti Rahmawati (DPO)": "Pengguna Dummy D (DPO)",
+            "Agus Pratama (HSE Manager)": "Pengguna Dummy E (HSE Manager)",
+            "Nadia Putri (Treasury Manager)": "Pengguna Dummy F (Treasury Manager)",
+            "Fajar Nugroho (Head of Digital PMO)": "Pengguna Dummy G (Head of Digital PMO)",
+            "Arif Hidayat (BCM Coordinator)": "Pengguna Dummy H (BCM Coordinator)",
+            "Dewi Lestari (Internal Audit Lead)": "Pengguna Dummy I (Internal Audit Lead)",
+            "Larasati Wibowo (Talent Lead)": "Pengguna Dummy J (Talent Lead)",
+        }
+        with self._connect() as conn:
+            conn.execute(
+                """
+                UPDATE org_profile
+                SET org_name = 'PT Contoh Korporasi (Simulasi)'
+                WHERE org_name LIKE '%Nusantara%'
+                """
+            )
+            conn.execute(
+                """
+                UPDATE org_profile
+                SET cro_name = 'Pejabat CRO Simulasi (Dummy)'
+                WHERE cro_name LIKE '%Hendra%' OR cro_name LIKE '%Wijaya%'
+                """
+            )
+            for old_pic, new_pic in pic_replacements.items():
+                conn.execute("UPDATE treatments SET pic = ? WHERE pic = ?", (new_pic, old_pic))
+            conn.execute(
+                """
+                UPDATE audit_logs
+                SET entity_ref = 'PT Contoh Korporasi (Simulasi)'
+                WHERE entity_ref LIKE '%Nusantara%'
+                """
+            )
+            conn.execute(
+                """
+                UPDATE audit_logs
+                SET actor_name = 'Pejabat CRO Simulasi (Dummy)'
+                WHERE actor_name LIKE '%Hendra%' OR actor_name LIKE '%Wijaya%'
+                """
+            )
 
     @contextlib.contextmanager
     def _connect(self) -> Iterator[sqlite3.Connection]:
