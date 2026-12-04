@@ -1,6 +1,6 @@
 """Data contoh awal (seed data) korporasi realistis untuk Sistem Manajemen Risiko Terintegrasi.
 
-Entitas contoh: PT Nusantara Sinergi Industri Tbk (Korporasi Multi-Bisnis / Enterprise)
+Entitas contoh: PT Contoh Korporasi (Simulasi) — Data Dummy Multi-Bisnis / Enterprise
 Mencakup 15 risiko strategis–operasional lintas 6 kategori risiko & 5 standar ISO terintegrasi
 (ISO 31000:2018, ISO 9001:2015, ISO/IEC 27001:2022, ISO 45001:2018, ISO 22301:2019).
 """
@@ -10,10 +10,10 @@ from __future__ import annotations
 from typing import Any, Dict, List
 
 ORG_PROFILE_SEED: Dict[str, str] = {
-    "org_name": "PT Nusantara Sinergi Industri Tbk",
+    "org_name": "PT Contoh Korporasi (Simulasi)",
     "industry": "Manufaktur Terintegrasi, Distribusi, dan Layanan Digital Korporasi",
     "period": "Tahun 2026 (Periode Evaluasi Triwulan IV)",
-    "cro_name": "Dr. Hendra Wijaya, CRGP, ERMCP",
+    "cro_name": "Pejabat CRO Simulasi (Dummy)",
     "strategic_objectives": (
         "(1) Mewujudkan pertumbuhan pendapatan berkelanjutan sebesar 14,00 persen secara tahunan melalui "
         "transformasi digital dan perluasan pasar ekspor; (2) Menjaga keunggulan operasional dengan tingkat "
@@ -439,7 +439,7 @@ TREATMENTS_SEED: List[Dict[str, Any]] = [
         "action_code": "TRT-001",
         "action_title": "Implementasi Zero-Trust Network Segmentation (Isolasi IT-OT) & PAM",
         "action_type": "Preventif",
-        "pic": "Budi Santoso (IT Security Lead)",
+        "pic": "Pengguna Dummy A (IT Security Lead)",
         "due_date": "2027-02-28",
         "budget_idr_m": 1850.0,
         "expected_exposure_reduction_idr_m": 11500.0,
@@ -452,7 +452,7 @@ TREATMENTS_SEED: List[Dict[str, Any]] = [
         "action_code": "TRT-002",
         "action_title": "Simulasi Table-Top & Live Ransomware Recovery Drill (RTO <= 8 Jam)",
         "action_type": "Korektif / Pemulihan",
-        "pic": "Dina Kusuma (Infra & DRP Manager)",
+        "pic": "Pengguna Dummy B (Infra & DRP Manager)",
         "due_date": "2027-01-15",
         "budget_idr_m": 320.0,
         "expected_exposure_reduction_idr_m": 4200.0,
@@ -465,7 +465,7 @@ TREATMENTS_SEED: List[Dict[str, Any]] = [
         "action_code": "TRT-003",
         "action_title": "Kualifikasi Dual-Sourcing Pemasok Lokal/Regional untuk 12 Komponen Kritikal",
         "action_type": "Preventif",
-        "pic": "Rizal Ramadhan (Strategic Sourcing)",
+        "pic": "Pengguna Dummy C (Strategic Sourcing)",
         "due_date": "2027-03-31",
         "budget_idr_m": 950.0,
         "expected_exposure_reduction_idr_m": 7800.0,
@@ -478,7 +478,7 @@ TREATMENTS_SEED: List[Dict[str, Any]] = [
         "action_code": "TRT-004",
         "action_title": "Remediasi DPA Seluruh Vendor Pihak Ketiga & Otomatisasi Retensi Data UU PDP",
         "action_type": "Preventif",
-        "pic": "Siti Rahmawati (DPO)",
+        "pic": "Pengguna Dummy D (DPO)",
         "due_date": "2026-12-20",
         "budget_idr_m": 420.0,
         "expected_exposure_reduction_idr_m": 5500.0,
@@ -491,7 +491,7 @@ TREATMENTS_SEED: List[Dict[str, Any]] = [
         "action_code": "TRT-005",
         "action_title": "Pemasangan AI Proximity Sensor Forklift & Digital Permit-to-Work (e-PTW)",
         "action_type": "Preventif",
-        "pic": "Agus Pratama (HSE Manager)",
+        "pic": "Pengguna Dummy E (HSE Manager)",
         "due_date": "2027-01-31",
         "budget_idr_m": 680.0,
         "expected_exposure_reduction_idr_m": 4600.0,
@@ -504,7 +504,7 @@ TREATMENTS_SEED: List[Dict[str, Any]] = [
         "action_code": "TRT-006",
         "action_title": "Optimalisasi Program FX Hedging Dinamis (Target Coverage 75% Eksposur USD)",
         "action_type": "Transfer",
-        "pic": "Nadia Putri (Treasury Manager)",
+        "pic": "Pengguna Dummy F (Treasury Manager)",
         "due_date": "2026-12-31",
         "budget_idr_m": 540.0,
         "expected_exposure_reduction_idr_m": 6100.0,
@@ -517,7 +517,7 @@ TREATMENTS_SEED: List[Dict[str, Any]] = [
         "action_code": "TRT-007",
         "action_title": "Percepatan Rilis Platform Digital B2B v2.0 & Program Change Champions",
         "action_type": "Preventif",
-        "pic": "Fajar Nugroho (Head of Digital PMO)",
+        "pic": "Pengguna Dummy G (Head of Digital PMO)",
         "due_date": "2027-04-30",
         "budget_idr_m": 2400.0,
         "expected_exposure_reduction_idr_m": 9200.0,
@@ -530,7 +530,7 @@ TREATMENTS_SEED: List[Dict[str, Any]] = [
         "action_code": "TRT-008",
         "action_title": "Deploy Enterprise DLP Browser Policy & Peluncuran Private GenAI Workspace",
         "action_type": "Preventif",
-        "pic": "Budi Santoso (IT Security Lead)",
+        "pic": "Pengguna Dummy A (IT Security Lead)",
         "due_date": "2027-01-20",
         "budget_idr_m": 780.0,
         "expected_exposure_reduction_idr_m": 5100.0,
@@ -543,7 +543,7 @@ TREATMENTS_SEED: List[Dict[str, Any]] = [
         "action_code": "TRT-009",
         "action_title": "Pengujian Failover Multi-Region Cloud & Pembaruan BIA ISO 22301",
         "action_type": "Detektif",
-        "pic": "Arif Hidayat (BCM Coordinator)",
+        "pic": "Pengguna Dummy H (BCM Coordinator)",
         "due_date": "2026-11-30",
         "budget_idr_m": 290.0,
         "expected_exposure_reduction_idr_m": 4900.0,
@@ -556,7 +556,7 @@ TREATMENTS_SEED: List[Dict[str, Any]] = [
         "action_code": "TRT-010",
         "action_title": "Otomatisasi Red-Flag Analytics Deteksi Split-PO & Vendor Afiliasi",
         "action_type": "Detektif",
-        "pic": "Dewi Lestari (Internal Audit Lead)",
+        "pic": "Pengguna Dummy I (Internal Audit Lead)",
         "due_date": "2027-02-15",
         "budget_idr_m": 250.0,
         "expected_exposure_reduction_idr_m": 3200.0,
@@ -569,7 +569,7 @@ TREATMENTS_SEED: List[Dict[str, Any]] = [
         "action_code": "TRT-011",
         "action_title": "Program Suksesi Posisi Kritikal & Skema Retensi Jangka Panjang (LTI)",
         "action_type": "Preventif",
-        "pic": "Larasati Wibowo (Talent Lead)",
+        "pic": "Pengguna Dummy J (Talent Lead)",
         "due_date": "2027-03-15",
         "budget_idr_m": 1100.0,
         "expected_exposure_reduction_idr_m": 2800.0,

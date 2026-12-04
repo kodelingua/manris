@@ -364,7 +364,7 @@ class ERMDatabase:
                 "Inisialisasi ERM",
                 "Database",
                 "SEED",
-                "PT Nusantara Sinergi Industri Tbk",
+                "PT Contoh Korporasi (Simulasi)",
                 "Inisialisasi data korporasi terintegrasi (14 risiko, 11 mitigasi, 9 KRI, 4 insiden, 14 dimensi maturitas ISO 31000).",
             ),
         )
